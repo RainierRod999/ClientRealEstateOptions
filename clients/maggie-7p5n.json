@@ -220,7 +220,44 @@
         "1_zowqmRHu08t-zfcRIjPZaRCuHekkZQH",
         "1lzDyFLP9CwCX4ic3T_ALT2UMQD2enKJB"
       ],
-      "added": "2026-11-25",
+      "added": "2026-11-25"
+    },
+    {
+      "name": "AWA C113 · 2-Bed Loft Duplex",
+      "short": "AWA C113 Loft",
+      "plain": "AWA Playacar C113 2-Bedroom Loft Duplex",
+      "zone": "Playacar Phase II",
+      "city": "Playa del Carmen",
+      "m2": 182,
+      "bed": 2,
+      "bath": "2",
+      "levels": 2,
+      "price": 699000,
+      "type": "CONDO",
+      "badge_en": "LOFT DUPLEX · UPGRADED · VIDEO TOUR",
+      "badge_es": "LOFT DÚPLEX · MEJORAS · VIDEO TOUR",
+      "features": [
+        "Double-height living room · mezzanine loft · 40.8 m² terrace",
+        "Upgrades: RO water, tankless heater, softener, double-pane windows",
+        "Dishwasher, washer/dryer, pantry · new soundproof ceiling"
+      ],
+      "note": "Photos = AWA amenities · video = the unit · 182 m² (1,961 sq ft) incl. loft + terrace",
+      "folder": "1E0xKk1kKjbKJQ80qHAqO4MyYOmzGUuTl",
+      "video": "1RZe2aZpienJavNDdL_Kgrkt6bBMePTn4",
+      "video_highlight": true,
+      "video_label": "▶ WATCH THE UNIT TOUR VIDEO",
+      "video_label_es": "▶ VER VIDEO DEL DEPARTAMENTO",
+      "photos": [
+        "1uBYIJ8OllkPaEuoYGiK7WgbGdn8A41jy",
+        "1ln06mbV9ztNuc_KVCtUj5imHyPE563Yt",
+        "1WozGegN8Y84XXsJOoMW7RVOiQmsVy4G8",
+        "19hHa_4sjmju6gNThG7xaw2f476P-ymRP",
+        "1TO4qKTcHMYyo-uqbtjZdaAJvoO6mb2p8",
+        "1gy8xkdGmrASy9Ev3pEz2nYJ7KjigPLsi",
+        "1OFegywjzhxyCsL9GVtQR30agUQgX08Sz",
+        "1RXGepiSZm77kmjyRVxZ-un950tTbpuZ3"
+      ],
+      "added": "2026-12-09",
       "new": true
     }
   ]

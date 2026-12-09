@@ -92,7 +92,7 @@ for i, p in enumerate(props, 1):
         <a href="{inquire}" target="_blank" class="btn" data-en="INQUIRE —" data-es="CONSULTAR —">INQUIRE —</a>
       </div>
       {f'<a href="{p["brochure"] if p["brochure"].startswith("http") else "https://drive.google.com/file/d/"+p["brochure"]+"/view"}" target="_blank" class="btn" style="display:block;text-align:center;margin-top:14px;" data-en="{p.get("brochure_label", "VIEW BROCHURE —")}" data-es="{p.get("brochure_label_es", "VER FOLLETO —")}">{p.get("brochure_label", "VIEW BROCHURE —")}</a>' if p.get('brochure') else ''}
-      {f'<a href="{p["video"] if p["video"].startswith("http") else "https://drive.google.com/file/d/"+p["video"]+"/view"}" target="_blank" class="btn video-btn" style="display:block;text-align:center;margin-top:14px;" data-en="▶ WATCH TOUR VIDEO" data-es="▶ VER VIDEO TOUR">▶ WATCH TOUR VIDEO</a>' if p.get('video') else ''}
+      {f'<a href="{p["video"] if p["video"].startswith("http") else "https://drive.google.com/file/d/"+p["video"]+"/view"}" target="_blank" class="btn video-btn{' video-primary' if p.get('video_highlight') else ''}" style="display:block;text-align:center;margin-top:14px;" data-en="{p.get('video_label', '▶ WATCH TOUR VIDEO')}" data-es="{p.get('video_label_es', '▶ VER VIDEO TOUR')}">{p.get('video_label', '▶ WATCH TOUR VIDEO')}</a>' if p.get('video') else ''}
       <a href="{like_static}" target="_blank" class="like-btn" onclick="likeThis(this)">
         {WA_SVG.replace('width="18" height="18"', 'width="16" height="16"')}
         <span data-en="I LIKE THIS ONE" data-es="ME GUSTA ESTA">I LIKE THIS ONE</span>
