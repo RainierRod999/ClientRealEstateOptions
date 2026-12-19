@@ -21,7 +21,16 @@
     --border:     rgba(85,161,71,0.22);
     --row-hover:  rgba(85,161,71,0.06);
     --btn-hover-text: #040E03;
+    /* builder-added UI (liked-card accordion, Added date) themed for this design */
+    --fade-grad:  linear-gradient(to bottom, rgba(13,26,11,0), rgba(13,26,11,0.97) 70%);
+    --ui-btn:     #55A147;
+    --ui-btn-hover: #2A5622;
+    --ui-btn-text: #ffffff;
+    --added-color: #6a8a68;
   }
+  .prop-text .video-btn.video-primary { background: var(--gold); color: var(--btn-hover-text); }
+  .prop-text .video-btn.video-primary:hover { opacity: 0.88; }
+  @media print { .prop-features li { gap: 6px !important; } .prop-features li::before { font-size: 8pt !important; margin-top: 0 !important; } .prop-stat-label { margin-top: 1px !important; } .prop-stat { padding-right: 0 !important; } .prop-features { margin-top: 0 !important; margin-bottom: 2px !important; } .prop-price-block { margin-bottom: 0 !important; } .prop-text .video-btn { margin-top: 4px !important; padding: 3px 10px !important; } .prop-text .like-btn { margin-top: 4px !important; padding: 5px 14px !important; } .prop-name br { display: none; } .prop-text { flex-flow: row wrap !important; align-content: flex-start !important; justify-content: flex-start !important; padding-top: 0.06in !important; } .prop-text > * { flex: 0 0 100%; } .prop-text > .video-btn { flex: 0 0 auto !important; margin-right: 6px !important; } }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }

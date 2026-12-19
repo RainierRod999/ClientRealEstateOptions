@@ -26,6 +26,7 @@ for p in props:
     p.setdefault('levels', None); p.setdefault('note', ''); p.setdefault('type', 'PROPERTY')
     p.setdefault('badge_en', ''); p.setdefault('badge_es', p.get('badge_en', ''))
     p.setdefault('short', p['plain']); p.setdefault('name', p['plain'])
+    p['name'] = re.sub(r'\s*<br\s*/?>', ' <br>', p['name'])  # keeps a space if a print layout hides the line break
     # 'added' = date the property was put on the page (YYYY-MM-DD) -> shown as "Added MM/DD/YY"
     # 'new'   = true for properties added after the page was first sent -> orange NEW flag
     p['added_fmt'] = ''
@@ -93,6 +94,7 @@ for i, p in enumerate(props, 1):
       </div>
       {f'<a href="{p["brochure"] if p["brochure"].startswith("http") else "https://drive.google.com/file/d/"+p["brochure"]+"/view"}" target="_blank" class="btn" style="display:block;text-align:center;margin-top:14px;" data-en="{p.get("brochure_label", "VIEW BROCHURE —")}" data-es="{p.get("brochure_label_es", "VER FOLLETO —")}">{p.get("brochure_label", "VIEW BROCHURE —")}</a>' if p.get('brochure') else ''}
       {f'<a href="{p["video"] if p["video"].startswith("http") else "https://drive.google.com/file/d/"+p["video"]+"/view"}" target="_blank" class="btn video-btn{' video-primary' if p.get('video_highlight') else ''}" style="display:block;text-align:center;margin-top:14px;" data-en="{p.get('video_label', '▶ WATCH TOUR VIDEO')}" data-es="{p.get('video_label_es', '▶ VER VIDEO TOUR')}">{p.get('video_label', '▶ WATCH TOUR VIDEO')}</a>' if p.get('video') else ''}
+      {f'<a href="{p["video2"] if p["video2"].startswith("http") else "https://drive.google.com/file/d/"+p["video2"]+"/view"}" target="_blank" class="btn video-btn" style="display:block;text-align:center;margin-top:14px;" data-en="{p.get('video2_label', '▶ WATCH VIDEO')}" data-es="{p.get('video2_label_es', '▶ VER VIDEO')}">{p.get('video2_label', '▶ WATCH VIDEO')}</a>' if p.get('video2') else ''}
       <a href="{like_static}" target="_blank" class="like-btn" onclick="likeThis(this)">
         {WA_SVG.replace('width="18" height="18"', 'width="16" height="16"')}
         <span data-en="I LIKE THIS ONE" data-es="ME GUSTA ESTA">I LIKE THIS ONE</span>
@@ -123,15 +125,15 @@ extra_css = """
   .property-card { position: relative; }
   .liked-label { margin: 56px 0 18px; }
   .property-card.collapsed { min-height: 0 !important; height: 340px; cursor: pointer; }
-  .property-card.collapsed::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.96) 70%); z-index: 15; pointer-events: none; }
+  .property-card.collapsed::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: var(--fade-grad, linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.96) 70%)); z-index: 15; pointer-events: none; }
   .property-card.collapsed .carousel-btn, .property-card.collapsed .carousel-dots { display: none; }
   .property-card.collapsed .prop-text { justify-content: flex-start; }
   .expand-btn { display: none; }
-  .property-card.collapsed .expand-btn { display: inline-flex; align-items: center; gap: 12px; position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; background: #2B55DB; color: #fff; border: none; border-radius: 999px; padding: 18px 44px; font-family: inherit; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.16em; cursor: pointer; box-shadow: 0 10px 28px -8px rgba(17,32,63,0.55); white-space: nowrap; }
-  .property-card.collapsed .expand-btn:hover { background: #11203F; }
+  .property-card.collapsed .expand-btn { display: inline-flex; align-items: center; gap: 12px; position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; background: var(--ui-btn, #2B55DB); color: var(--ui-btn-text, #fff); border: none; border-radius: 999px; padding: 18px 44px; font-family: inherit; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.16em; cursor: pointer; box-shadow: 0 10px 28px -8px rgba(17,32,63,0.55); white-space: nowrap; }
+  .property-card.collapsed .expand-btn:hover { background: var(--ui-btn-hover, #11203F); }
   .expand-arrow { font-size: 0.9em; }
-  .collapse-btn { position: absolute; top: 16px; right: 16px; z-index: 20; width: 46px; height: 46px; border-radius: 50%; border: none; background: #11203F; color: #fff; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 14px rgba(17,32,63,0.35); display: flex; align-items: center; justify-content: center; }
-  .collapse-btn:hover { background: #2B55DB; }
+  .collapse-btn { position: absolute; top: 16px; right: 16px; z-index: 20; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--ui-btn-hover, #11203F); color: var(--ui-btn-text, #fff); font-size: 1rem; cursor: pointer; box-shadow: 0 4px 14px rgba(17,32,63,0.35); display: flex; align-items: center; justify-content: center; }
+  .collapse-btn:hover { background: var(--ui-btn, #2B55DB); }
   .property-card.collapsed .collapse-btn { display: none; }
   @media (max-width: 768px) {
     .property-card.collapsed { height: 420px; }
@@ -139,7 +141,7 @@ extra_css = """
     .property-card.collapsed .expand-btn { padding: 16px 30px; font-size: 0.78rem; }
   }
   .new-flag { position: absolute; top: 18px; right: 18px; z-index: 12; background: #F89D23; color: #fff; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.18em; padding: 7px 14px; border-radius: 999px; box-shadow: 0 2px 10px rgba(17,32,63,0.25); }
-  .added-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6E7E95; }
+  .added-line { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--added-color, #6E7E95); }
   .added-new { background: #F89D23; color: #fff; font-weight: 800; letter-spacing: 0.16em; font-size: 0.6rem; padding: 3px 9px; border-radius: 999px; }
   .print-only { display: none; }
 
