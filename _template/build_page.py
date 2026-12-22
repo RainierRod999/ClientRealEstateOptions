@@ -41,6 +41,19 @@ HERO_BRAND = slot('hero-brand', '<div class="hero-line"></div>\n    <p class="he
 CTA_BRAND = slot('cta-brand', '<p class="cta-brand">Mycasa Real Estate</p>')
 WA_SVG = re.search(r'(<svg xmlns.*?</svg>)', src, re.S).group(1)
 
+# Rainier's contact card in the hero. "agent_pos" in the client JSON: "left" or "right".
+AGENT_POS = cfg.get('agent_pos', 'left')
+AGENT_EMAIL = slot('agent-email', 'rainier@mycasa.mx')  # each template sets its own
+AGENT = f'''<div class="agent-card agent-{AGENT_POS}">
+    <img class="agent-photo" src="/assets/rainier-rodriguez.jpg" alt="Rainier Rodriguez" width="240" height="240">
+    <div class="agent-info">
+      <p class="agent-name">Rainier Rodriguez</p>
+      <p class="agent-role" data-en="Real Estate &amp;amp; Relocation Expert" data-es="Experto en Bienes Raíces y Reubicación">Real Estate &amp; Relocation Expert</p>
+      <p class="agent-phone"><span data-en="WhatsApp / Phone:" data-es="WhatsApp / Teléfono:">WhatsApp / Phone:</span> <a href="https://wa.me/16463424105" target="_blank">+1-646-342-4105</a></p>
+      <p class="agent-phone"><span>Email:</span> <a href="mailto:{AGENT_EMAIL}">{AGENT_EMAIL}</a></p>
+    </div>
+  </div>'''
+
 def money(n): return f"${n:,.0f}"
 def k(n): return f"${n/1e6:.1f}M" if n >= 1e6 else f"${n/1e3:.0f}k"
 
@@ -145,6 +158,30 @@ extra_css = """
   .added-new { background: #F89D23; color: #fff; font-weight: 800; letter-spacing: 0.16em; font-size: 0.6rem; padding: 3px 9px; border-radius: 999px; }
   .print-only { display: none; }
 
+  /* ── AGENT CARD (hero, upper left or upper right) ── */
+  .agent-card { position: absolute; z-index: 3; display: flex; align-items: center; gap: 18px; text-align: left; }
+  .agent-left { top: 28px; left: 32px; }
+  .agent-right { top: 76px; right: 32px; }  /* clears the PDF / ES buttons */
+  .agent-photo { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--agent-ring, #fff); }
+  .agent-name { font-family: var(--agent-font, inherit); font-size: 1.45rem; line-height: 1.2; color: #fff; }
+  .agent-role { font-size: 0.86rem; line-height: 1.4; color: rgba(255,255,255,0.86); margin-top: 3px; }
+  .agent-phone { font-size: 0.86rem; line-height: 1.4; color: rgba(255,255,255,0.86); margin-top: 3px; }
+  .agent-phone a { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .agent-phone a:hover { text-decoration: underline; }
+  body:has(.agent-left) #fav-counter { left: auto; right: 176px; }  /* keep SAVED off the card */
+  @media (max-width: 768px) {
+    .agent-card { top: 70px; gap: 13px; }
+    .agent-left { left: 18px; }
+    .agent-right { right: 18px; }
+    .agent-photo { width: 76px; height: 76px; border-width: 2px; }
+    .agent-name { font-size: 1.15rem; }
+    .agent-role, .agent-phone { font-size: 0.76rem; margin-top: 1px; }
+    #hero { min-height: 760px; }
+    #hero .hero-content { margin-top: 0; }
+  }
+  @media (max-width: 380px) { #hero { min-height: 860px; } }
+  @media print { .agent-card { top: 0.3in; } .agent-left { left: 0.3in; } .agent-right { right: 0.3in; } }
+
   /* ── PRINT / SAVE AS PDF: cover page, 3 properties per page, then comparison + contact ── */
   @page { size: letter; margin: 0.35in; }
   @media print {
@@ -222,6 +259,7 @@ page = f'''<!DOCTYPE html>
 <div id="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
+  {AGENT}
   <div class="hero-content">
     {HERO_BRAND}
     <h1 class="hero-title" data-en="Your Property Options<br>in {CITY}" data-es="Tus Opciones de Propiedades<br>en {CITY}">Your Property Options<br>in {CITY}</h1>
